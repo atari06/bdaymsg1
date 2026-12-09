@@ -158,7 +158,6 @@
       transform: translateY(-2px);
     }
 
-    /* Click me button */
     .click-me-btn {
       background: linear-gradient(135deg, #ff6b9d, #c44569);
       color: white;
@@ -264,10 +263,10 @@
     }
 
     /* Popups */
-    .overlay, .gif-overlay {
+    .overlay, .video-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(80, 20, 45, 0.45);
+      background: rgba(80, 20, 45, 0.5);
       backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
@@ -278,35 +277,36 @@
       transition: all 0.25s ease;
       padding: 20px;
     }
-    .overlay.active, .gif-overlay.active {
+    .overlay.active, .video-overlay.active {
       opacity: 1;
       visibility: visible;
     }
 
-    .popup, .gif-popup {
+    .popup, .video-popup {
       background: white;
       border-radius: 20px;
-      padding: 28px;
-      max-width: 360px;
+      padding: 20px;
+      max-width: 400px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(155, 27, 74, 0.2);
+      box-shadow: 0 20px 50px rgba(155, 27, 74, 0.25);
     }
 
-    .gif-popup img {
+    .video-popup video {
       width: 100%;
       border-radius: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      background: #000;
     }
 
-    .popup p, .gif-popup p {
+    .popup p {
       font-size: 1.1rem;
       color: #5a2a3f;
       margin-bottom: 20px;
       line-height: 1.7;
     }
 
-    .popup button, .gif-popup button {
+    .popup button, .video-popup button {
       background: #9b1b4a;
       color: white;
       border: none;
@@ -398,7 +398,7 @@
 
     <div class="btn-row">
       <button class="btn" onclick="launchConfetti()">Surprise ✨</button>
-      <button class="click-me-btn" onclick="showGif()">Click me 👀</button>
+      <button class="click-me-btn" onclick="showClickMeVideo()">Click me 👀</button>
     </div>
 
     <p class="section-title">Things I love about you</p>
@@ -432,11 +432,13 @@
 
   <audio id="audio" src="music.mp3" preload="metadata"></audio>
 
-  <!-- GIF Popup -->
-  <div class="gif-overlay" id="gifOverlay">
-    <div class="gif-popup">
-      <img src="scuba-cat.gif" alt="Scuba Cat">
-      <button onclick="closeGif()">Close</button>
+  <!-- Click Me Video Popup -->
+  <div class="video-overlay" id="videoOverlay">
+    <div class="video-popup">
+      <video id="clickMeVideo" controls playsinline>
+        <source src="clickme.mp4" type="video/mp4">
+      </video>
+      <button onclick="closeClickMeVideo()">Close</button>
     </div>
   </div>
 
@@ -472,14 +474,22 @@
       if (e.target === this) closePopup();
     });
 
-    function showGif() {
-      document.getElementById('gifOverlay').classList.add('active');
+    // Click Me Video
+    function showClickMeVideo() {
+      const overlay = document.getElementById('videoOverlay');
+      const video = document.getElementById('clickMeVideo');
+      overlay.classList.add('active');
+      video.currentTime = 0;
+      video.play();
     }
-    function closeGif() {
-      document.getElementById('gifOverlay').classList.remove('active');
+    function closeClickMeVideo() {
+      const overlay = document.getElementById('videoOverlay');
+      const video = document.getElementById('clickMeVideo');
+      video.pause();
+      overlay.classList.remove('active');
     }
-    document.getElementById('gifOverlay').addEventListener('click', function(e) {
-      if (e.target === this) closeGif();
+    document.getElementById('videoOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeClickMeVideo();
     });
 
     function openLightbox(src) {
