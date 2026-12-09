@@ -21,7 +21,6 @@
       overflow-x: hidden;
     }
 
-    /* Cursor trail hearts */
     .cursor-heart {
       position: fixed;
       pointer-events: none;
@@ -32,31 +31,26 @@
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(1);
-        opacity: 0.85;
-      }
-      100% {
-        transform: translateY(-40px) scale(0.5);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scale(1); opacity: 0.85; }
+      100% { transform: translateY(-40px) scale(0.5); opacity: 0; }
     }
 
     .marquee {
       background: #9b1b4a;
       color: white;
-      padding: 10px 0;
-      font-size: 0.8rem;
+      padding: 12px 0;
+      font-size: 0.85rem;
       font-weight: 500;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       overflow: hidden;
       white-space: nowrap;
+      width: 100%;
     }
 
     .marquee-content {
       display: inline-block;
-      animation: marquee 25s linear infinite;
+      animation: marquee 28s linear infinite;
     }
 
     @keyframes marquee {
@@ -67,7 +61,7 @@
     .container {
       max-width: 620px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 40px 20px 60px;
     }
 
     .header { text-align: center; margin-bottom: 36px; }
@@ -89,23 +83,129 @@
     }
     .header .subtitle { font-size: 1.1rem; color: #b04a6e; }
 
-    .card {
-      background: white;
-      border-radius: 20px;
-      padding: 36px 32px;
-      margin-bottom: 28px;
-      box-shadow: 0 8px 30px rgba(155, 27, 74, 0.08);
-      border: 1px solid #f3c1d4;
-    }
-    .card p { font-size: 1.05rem; color: #5a2a3f; margin-bottom: 16px; }
-    .card .ending {
-      margin-top: 28px;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      color: #9b1b4a;
-      font-style: italic;
+    /* ===== Gift Box with Animations ===== */
+    .gift-section {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
     }
 
+    .gift-box {
+      width: 180px;
+      cursor: pointer;
+      text-align: center;
+      animation: giftFloat 3s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .gift-box:hover {
+      animation-play-state: paused;
+      transform: scale(1.08);
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .gift-lid {
+      width: 180px;
+      height: 42px;
+      background: linear-gradient(to bottom, #e88aad, #e07a9a);
+      border-radius: 8px 8px 0 0;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 0 #c45d7c;
+      transition: transform 0.35s ease;
+      transform-origin: left center;
+    }
+
+    .gift-box:hover .gift-lid {
+      transform: rotate(-12deg) translateY(-6px);
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: #9b1b4a;
+      transform: translateY(-50%);
+    }
+
+    .gift-lid::after {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      background: #9b1b4a;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px #e07a9a;
+    }
+
+    .gift-body {
+      width: 180px;
+      height: 115px;
+      background: linear-gradient(to bottom, #f8c4d8, #f3b0c8);
+      border-radius: 0 0 12px 12px;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(155, 27, 74, 0.18);
+      overflow: hidden;
+    }
+
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 14px;
+      background: #9b1b4a;
+      transform: translateX(-50%);
+    }
+
+    /* Shine animation */
+    .gift-body::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+      );
+      animation: shine 3.5s infinite;
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      40% { left: 120%; }
+      100% { left: 120%; }
+    }
+
+    .gift-label {
+      margin-top: 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #9b1b4a;
+    }
+
+    .gift-sub {
+      font-size: 0.82rem;
+      color: #c45d7c;
+      margin-top: 4px;
+    }
+
+    /* ===== Rest of the styles ===== */
     .photos {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -245,6 +345,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
+      margin-bottom: 20px;
     }
     .play-btn {
       width: 48px;
@@ -285,7 +386,7 @@
     }
 
     /* Popups */
-    .overlay, .video-overlay {
+    .overlay, .video-overlay, .letter-overlay {
       position: fixed;
       inset: 0;
       background: rgba(80, 20, 45, 0.5);
@@ -299,19 +400,36 @@
       transition: all 0.25s ease;
       padding: 20px;
     }
-    .overlay.active, .video-overlay.active {
+    .overlay.active, .video-overlay.active, .letter-overlay.active {
       opacity: 1;
       visibility: visible;
     }
 
-    .popup, .video-popup {
+    .popup, .video-popup, .letter-popup {
       background: white;
       border-radius: 20px;
-      padding: 20px;
-      max-width: 400px;
+      padding: 28px 24px;
+      max-width: 420px;
       width: 100%;
       text-align: center;
       box-shadow: 0 20px 50px rgba(155, 27, 74, 0.25);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .letter-popup { text-align: left; }
+    .letter-popup p {
+      font-size: 1.05rem;
+      color: #5a2a3f;
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+    .letter-popup .ending {
+      margin-top: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #9b1b4a;
+      font-style: italic;
     }
 
     .video-popup video {
@@ -328,7 +446,7 @@
       line-height: 1.7;
     }
 
-    .popup button, .video-popup button {
+    .popup button, .video-popup button, .letter-popup button {
       background: #9b1b4a;
       color: white;
       border: none;
@@ -337,6 +455,7 @@
       font-weight: 600;
       border-radius: 100px;
       cursor: pointer;
+      margin-top: 10px;
     }
 
     .lightbox {
@@ -375,6 +494,7 @@
 </head>
 <body>
 
+  <!-- TOP MARQUEE -->
   <div class="marquee">
     <div class="marquee-content">
       WELCOME ✦ HAPPY BIRTHDAY FREYA ✦ MADE WITH LOVE ✦ YOU ARE MY FAVORITE PERSON ✦ WELCOME ✦ HAPPY BIRTHDAY FREYA ✦ MADE WITH LOVE ✦ YOU ARE MY FAVORITE PERSON ✦
@@ -386,6 +506,16 @@
       <p class="small">For you</p>
       <h1>Happy Birthday<br>Freya</h1>
       <p class="subtitle">my favorite person</p>
+    </div>
+
+    <!-- Animated Gift Box -->
+    <div class="gift-section">
+      <div class="gift-box" onclick="openLetter()">
+        <div class="gift-lid"></div>
+        <div class="gift-body"></div>
+        <div class="gift-label">A letter for you</div>
+        <div class="gift-sub">Click to open</div>
+      </div>
     </div>
 
     <div class="photos">
@@ -407,13 +537,6 @@
         </video>
         <div class="video-caption">K.K. Slider’s cool rats 🐀🕶️</div>
       </div>
-    </div>
-
-    <div class="card">
-      <p>Freya,</p>
-      <p>Happy birthday. I hope today feels extraordinary. Thank you for the way you show up every single day, braver than you give yourself credit for. Just know that your hard work will eventually pay off — you’re doing great and I love you for that. I will always admire your strength and perseverance no matter what, and know that you inspire me to do the same.</p>
-      <p>I can’t imagine a world without you. Being near you feels like a song I never want to skip. I want us to keep growing together and keep our spark as the years go on. After all these years my heart still beats for you. You’ll forever be my soulmate.</p>
-      <p class="ending">I love you.<br>Here’s to another year of you.</p>
     </div>
 
     <div class="btn-row">
@@ -450,7 +573,27 @@
     </div>
   </div>
 
+  <!-- BOTTOM MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-content">
+      WELCOME ✦ HAPPY BIRTHDAY FREYA ✦ MADE WITH LOVE ✦ YOU ARE MY FAVORITE PERSON ✦ WELCOME ✦ HAPPY BIRTHDAY FREYA ✦ MADE WITH LOVE ✦ YOU ARE MY FAVORITE PERSON ✦
+    </div>
+  </div>
+
   <audio id="audio" src="music.mp3" preload="metadata"></audio>
+
+  <!-- Letter Popup -->
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="letter-popup">
+      <p>Freya,</p>
+      <p>Happy birthday. I hope today feels extraordinary. Thank you for the way you show up every single day, braver than you give yourself credit for. Just know that your hard work will eventually pay off — you’re doing great and I love you for that. I will always admire your strength and perseverance no matter what, and know that you inspire me to do the same.</p>
+      <p>I can’t imagine a world without you. Being near you feels like a song I never want to skip. I want us to keep growing together and keep our spark as the years go on. After all these years my heart still beats for you. You’ll forever be my soulmate.</p>
+      <p class="ending">I love you.<br>Here’s to another year of you.</p>
+      <div style="text-align: center;">
+        <button onclick="closeLetter()">Close</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Click Me Video Popup -->
   <div class="video-overlay" id="videoOverlay">
@@ -477,13 +620,13 @@
   </div>
 
   <script>
-    // ===== Cursor Heart Trail =====
+    // Cursor Heart Trail
     const hearts = ['💗', '💖', '💕', '✨', '🌸'];
     let lastTime = 0;
 
     document.addEventListener('mousemove', (e) => {
       const now = Date.now();
-      if (now - lastTime < 40) return; // limit how many hearts spawn
+      if (now - lastTime < 40) return;
       lastTime = now;
 
       const heart = document.createElement('div');
@@ -496,7 +639,17 @@
       setTimeout(() => heart.remove(), 1000);
     });
 
-    // ===== Rest of the code =====
+    // Letter
+    function openLetter() {
+      document.getElementById('letterOverlay').classList.add('active');
+    }
+    function closeLetter() {
+      document.getElementById('letterOverlay').classList.remove('active');
+    }
+    document.getElementById('letterOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeLetter();
+    });
+
     const messages = {
       laugh: "Your laugh is one of my favorite sounds in the world. It softens everything and somehow makes ordinary moments feel lighter. I could listen to it forever.",
       kindness: "Your kindness makes people feel safe. The way you care so naturally and quietly is rare — and it’s one of the things I love most about you.",
