@@ -18,6 +18,28 @@
       color: #4a1c2f;
       min-height: 100vh;
       line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Cursor trail hearts */
+    .cursor-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 14px;
+      animation: floatUp 1s ease-out forwards;
+      opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-40px) scale(0.5);
+        opacity: 0;
+      }
     }
 
     .marquee {
@@ -366,7 +388,6 @@
       <p class="subtitle">my favorite person</p>
     </div>
 
-    <!-- Photos -->
     <div class="photos">
       <div class="photo-card" onclick="openLightbox('photo1.jpg')">
         <img src="photo1.jpg" alt="Us at Dino Park">
@@ -378,7 +399,6 @@
       </div>
     </div>
 
-    <!-- Video -->
     <div class="video-section">
       <p class="section-title">A little something for you</p>
       <div class="video-card">
@@ -457,6 +477,26 @@
   </div>
 
   <script>
+    // ===== Cursor Heart Trail =====
+    const hearts = ['💗', '💖', '💕', '✨', '🌸'];
+    let lastTime = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastTime < 40) return; // limit how many hearts spawn
+      lastTime = now;
+
+      const heart = document.createElement('div');
+      heart.className = 'cursor-heart';
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = e.clientX + 'px';
+      heart.style.top = e.clientY + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 1000);
+    });
+
+    // ===== Rest of the code =====
     const messages = {
       laugh: "Your laugh is one of my favorite sounds in the world. It softens everything and somehow makes ordinary moments feel lighter. I could listen to it forever.",
       kindness: "Your kindness makes people feel safe. The way you care so naturally and quietly is rare — and it’s one of the things I love most about you.",
@@ -474,13 +514,11 @@
       if (e.target === this) closePopup();
     });
 
-    // Click Me Video
     function showClickMeVideo() {
       const overlay = document.getElementById('videoOverlay');
       const video = document.getElementById('clickMeVideo');
       overlay.classList.add('active');
       video.currentTime = 0;
-      video.play();
     }
     function closeClickMeVideo() {
       const overlay = document.getElementById('videoOverlay');
